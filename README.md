@@ -23,6 +23,14 @@ Open the printed URL. In **Lineage**, compare RQ-1042 (almond flour) with RQ-104
 
 The [Inventory Import project](https://github.com/beep-effect/inventory-import) supplies a saved item and vendor when the two applications are connected. This standalone exercise includes the same fictional sample. To review the technical boundary, start with [the impact query](examples/proof/impact.rq), [the purchase gate](src/purchasing/gate.ts) and [the order transaction](src/purchasing/create.ts).
 
+### Open the desk inside Inventory
+
+With the Purchasing service connected, Inventory can show Knowledge, Ontology, Purchasing, Lineage and the Decision log in its own sidebar. A selected request follows you between those pages. A receipt link opens the exact decision in the log. The guest exercise keeps its own navigation and works without a catalog account.
+
+The [browser build](scripts/build.ts) produces two entry points from the same React application. The guest page loads `main.js`. The signed-in site loads `/purchasing/workspace.js` and `/purchasing/workspace.css` on demand, then mounts `<supplier-qualification>`. Both use the API beside the module under `/purchasing/api/`. The host retains its header, theme, navigation and account controls.
+
+For a paired upgrade, publish the service assets before the website starts requesting them. The [Worker exercise checks](scripts/sandbox-proof.mjs) verify both paths. The standalone commands below still work independently of Inventory.
+
 ## Start with an empty desk
 
 To introduce your own requirement, stop the prepared server and run the persistent version from the same checkout.
