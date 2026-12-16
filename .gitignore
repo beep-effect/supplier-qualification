@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.local/
+*.sqlite*
+*.db*
+*.log
+.env*
+.dev.vars*
+.wrangler/
+*.zip
+test-results/
+playwright-report/
+.impeccable/
+.DS_Store

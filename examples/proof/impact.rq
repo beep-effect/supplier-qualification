@@ -1,0 +1,25 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX supply: <https://supplier-qualification.example/ontology/>
+PREFIX def: <https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/>
+PREFIX type: <https://supplier-qualification.example/tenant/morrow/class/>
+PREFIX field: <https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/field/>
+PREFIX relation: <https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/relation/>
+PREFIX record: <https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/>
+PREFIX supplier: <https://supplier-qualification.example/tenant/morrow/supplier/>
+PREFIX material: <https://supplier-qualification.example/tenant/morrow/material/>
+
+SELECT DISTINCT ?lineId WHERE {
+  def:Policy supply:forAction supply:CreatePurchaseOrder ;
+    supply:forNewSuppliers true ;
+    supply:appliesToCategory ?requiredCategory .
+  ?line rdf:type supply:PurchaseRequestLine ;
+    supply:underDefinition def:Policy ;
+    supply:lineId ?lineId ;
+    supply:isNewSupplier true ;
+    supply:material/rdf:type/rdfs:subClassOf* ?requiredCategory .
+}
+ORDER BY ?lineId

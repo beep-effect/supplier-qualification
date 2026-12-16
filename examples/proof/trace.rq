@@ -1,0 +1,19 @@
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX supply: <https://supplier-qualification.example/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?order ?className ?document ?reviewer ?source ?quote WHERE {
+  ?order a supply:PurchaseOrder ; prov:wasGeneratedBy ?attempt ; supply:fulfills ?line .
+  ?attempt prov:used ?line .
+  ?receipt prov:wasGeneratedBy ?attempt ; supply:outcome "Created" .
+  ?attempt supply:operation "create_purchase_order" ;
+    prov:used ?rule, ?evidence, ?approval .
+  ?rule supply:definition ?definition ; prov:wasGeneratedBy ?install .
+  ?definition supply:requiresEvidenceType/rdfs:label ?className ;
+    supply:sourceHash ?source .
+  ?install prov:used/prov:wasDerivedFrom ?note .
+  ?note supply:sha256 ?source ; prov:value ?quote .
+  ?evidence supply:policy ?rule ; prov:wasDerivedFrom/supply:sha256 ?document .
+  ?approval prov:value "Approve" ; prov:wasGeneratedBy ?review .
+  ?review prov:used ?evidence ; prov:wasAssociatedWith ?reviewer .
+}

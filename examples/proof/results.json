@@ -1,0 +1,233 @@
+{
+  "scenario": "Synthetic supplier qualification",
+  "timestamp": "2026-12-15T12:00:00.000Z",
+  "verifiedPath": {
+    "order": "https://supplier-qualification.example/tenant/morrow/order/PO-1042",
+    "className": "Allergen Declaration",
+    "document": "85cc3b1736966054df298385103fee03e88dcb46f566b8965ef25b918a244385",
+    "reviewer": "https://supplier-qualification.example/tenant/morrow/actor/morrow.quality",
+    "source": "d5c294c3185d55839d5202f52c9a249bc0396c7af56ebbb90788d59b72ffeeb2",
+    "quote": "For new suppliers of nut ingredients, Quality must approve an Allergen Declaration before we create a purchase order.\nRecord reference number (text) and tested on (date).\nLink it to the supplier as issued for."
+  },
+  "requestId": "RQ-1042",
+  "channels": {
+    "buyer": {
+      "outcome": "Blocked",
+      "reason": "MissingEvidence",
+      "tenant": "morrow",
+      "requestId": "RQ-1042",
+      "attemptId": "proof-buyer-missing",
+      "orderId": null,
+      "actor": "morrow.buyer",
+      "onBehalfOf": null,
+      "channel": "buyer",
+      "at": "2026-12-15T12:00:00.000Z",
+      "contract": "0fdfb3a631cc3492b8f86540c2e640e3cab07e1b243a1b734ad28eaf1cc4dc91",
+      "basis": {
+        "revision": 1,
+        "policy": "54b898ead4bb2ad0c17815be8fc120f2cb2420b35c969f5f7ec903a8371e7e47",
+        "source": "d5c294c3185d55839d5202f52c9a249bc0396c7af56ebbb90788d59b72ffeeb2",
+        "line": "f54330add73fe3e76ff3f2d3650e9ef49f4f252867316cf5e5574e63c0f6761c",
+        "evidence": null,
+        "document": null,
+        "review": null,
+        "reviewer": null
+      },
+      "receipt": "fc88d3f3e63e39ff8e4030ea47d032b314e1246ce911539463277d6fd9027b60"
+    },
+    "sdk": {
+      "outcome": "Blocked",
+      "reason": "MissingEvidence",
+      "tenant": "morrow",
+      "requestId": "RQ-1042",
+      "attemptId": "proof-sdk-missing",
+      "orderId": null,
+      "actor": "morrow.buyer",
+      "onBehalfOf": null,
+      "channel": "sdk",
+      "at": "2026-12-15T12:00:00.000Z",
+      "contract": "0fdfb3a631cc3492b8f86540c2e640e3cab07e1b243a1b734ad28eaf1cc4dc91",
+      "basis": {
+        "revision": 1,
+        "policy": "54b898ead4bb2ad0c17815be8fc120f2cb2420b35c969f5f7ec903a8371e7e47",
+        "source": "d5c294c3185d55839d5202f52c9a249bc0396c7af56ebbb90788d59b72ffeeb2",
+        "line": "f54330add73fe3e76ff3f2d3650e9ef49f4f252867316cf5e5574e63c0f6761c",
+        "evidence": null,
+        "document": null,
+        "review": null,
+        "reviewer": null
+      },
+      "receipt": "226cb5003487b711ca128768f280b5c9508300408f5091e116fbd74b360f27d8"
+    },
+    "stdio": {
+      "outcome": "Blocked",
+      "reason": "MissingEvidence",
+      "tenant": "morrow",
+      "requestId": "RQ-1042",
+      "attemptId": "proof-agent-missing",
+      "orderId": null,
+      "actor": "morrow.order-assistant",
+      "onBehalfOf": "morrow.buyer",
+      "channel": "agent",
+      "at": "2026-12-15T12:00:00.000Z",
+      "contract": "0fdfb3a631cc3492b8f86540c2e640e3cab07e1b243a1b734ad28eaf1cc4dc91",
+      "basis": {
+        "revision": 1,
+        "policy": "54b898ead4bb2ad0c17815be8fc120f2cb2420b35c969f5f7ec903a8371e7e47",
+        "source": "d5c294c3185d55839d5202f52c9a249bc0396c7af56ebbb90788d59b72ffeeb2",
+        "line": "f54330add73fe3e76ff3f2d3650e9ef49f4f252867316cf5e5574e63c0f6761c",
+        "evidence": null,
+        "document": null,
+        "review": null,
+        "reviewer": null
+      },
+      "receipt": "e08c6329e231420f4e1cd027669894b25f9589f2705ce188be8942f1c78ede8b"
+    }
+  },
+  "sameContract": "0fdfb3a631cc3492b8f86540c2e640e3cab07e1b243a1b734ad28eaf1cc4dc91",
+  "sharedReason": "MissingEvidence",
+  "pending": {
+    "outcome": "Blocked",
+    "reason": "PendingReview",
+    "tenant": "morrow",
+    "requestId": "RQ-1042",
+    "attemptId": "proof-pending-review",
+    "orderId": null,
+    "actor": "morrow.buyer",
+    "onBehalfOf": null,
+    "channel": "sdk",
+    "at": "2026-12-15T12:00:00.000Z",
+    "contract": "0fdfb3a631cc3492b8f86540c2e640e3cab07e1b243a1b734ad28eaf1cc4dc91",
+    "basis": {
+      "revision": 1,
+      "policy": "54b898ead4bb2ad0c17815be8fc120f2cb2420b35c969f5f7ec903a8371e7e47",
+      "source": "d5c294c3185d55839d5202f52c9a249bc0396c7af56ebbb90788d59b72ffeeb2",
+      "line": "f54330add73fe3e76ff3f2d3650e9ef49f4f252867316cf5e5574e63c0f6761c",
+      "evidence": "96d1d6351ab9002a5d885bc8af9832843b5c518de9e3ebaeaafc669f3487d27a",
+      "document": "85cc3b1736966054df298385103fee03e88dcb46f566b8965ef25b918a244385",
+      "review": null,
+      "reviewer": null
+    },
+    "receipt": "63f3268b33b7374d020880972ebbe4e7ad8145010a775a3e6e952ff174b0ac45"
+  },
+  "created": {
+    "outcome": "Created",
+    "reason": "Qualified",
+    "tenant": "morrow",
+    "requestId": "RQ-1042",
+    "attemptId": "proof-after-approval",
+    "orderId": "PO-1042",
+    "actor": "morrow.buyer",
+    "onBehalfOf": null,
+    "channel": "sdk",
+    "at": "2026-12-15T12:00:00.000Z",
+    "contract": "0fdfb3a631cc3492b8f86540c2e640e3cab07e1b243a1b734ad28eaf1cc4dc91",
+    "basis": {
+      "revision": 1,
+      "policy": "54b898ead4bb2ad0c17815be8fc120f2cb2420b35c969f5f7ec903a8371e7e47",
+      "source": "d5c294c3185d55839d5202f52c9a249bc0396c7af56ebbb90788d59b72ffeeb2",
+      "line": "f54330add73fe3e76ff3f2d3650e9ef49f4f252867316cf5e5574e63c0f6761c",
+      "evidence": "96d1d6351ab9002a5d885bc8af9832843b5c518de9e3ebaeaafc669f3487d27a",
+      "document": "85cc3b1736966054df298385103fee03e88dcb46f566b8965ef25b918a244385",
+      "review": "fd9846f3e089f918bf3bbe8911519e4322bc5f608db7dfcefc181b6be450c640",
+      "reviewer": "morrow.quality"
+    },
+    "receipt": "0df8a7a81fd060f8bd25e352f5c9e026d23d05a9f145287fed97e292fa37579b"
+  },
+  "freshKey": {
+    "outcome": "Existing",
+    "reason": "AlreadyCreated",
+    "tenant": "morrow",
+    "requestId": "RQ-1042",
+    "attemptId": "proof-after-reopen",
+    "orderId": "PO-1042",
+    "actor": "morrow.buyer",
+    "onBehalfOf": null,
+    "channel": "sdk",
+    "at": "2026-12-15T12:00:00.000Z",
+    "contract": "0fdfb3a631cc3492b8f86540c2e640e3cab07e1b243a1b734ad28eaf1cc4dc91",
+    "basis": {
+      "revision": 1,
+      "policy": "54b898ead4bb2ad0c17815be8fc120f2cb2420b35c969f5f7ec903a8371e7e47",
+      "source": "d5c294c3185d55839d5202f52c9a249bc0396c7af56ebbb90788d59b72ffeeb2",
+      "line": "f54330add73fe3e76ff3f2d3650e9ef49f4f252867316cf5e5574e63c0f6761c",
+      "evidence": "96d1d6351ab9002a5d885bc8af9832843b5c518de9e3ebaeaafc669f3487d27a",
+      "document": "85cc3b1736966054df298385103fee03e88dcb46f566b8965ef25b918a244385",
+      "review": "fd9846f3e089f918bf3bbe8911519e4322bc5f608db7dfcefc181b6be450c640",
+      "reviewer": "morrow.quality"
+    },
+    "receipt": "02a52a3907bd494e0e5bfaa0515eca8ec73afa1245afd9ac18b045071ecc3715"
+  },
+  "reviewRefusals": {
+    "submitsOwnEvidence": "SelfReview",
+    "differentEvidenceHash": "StaleReview"
+  },
+  "rowCounts": {
+    "afterMissingEvidence": 0,
+    "afterSubmission": 0,
+    "afterReview": 0,
+    "afterCreate": 1,
+    "morrowFinal": 1,
+    "juniperFinal": 1
+  },
+  "replay": {
+    "blockedAfterApprovalSameBytes": true,
+    "blockedAfterReopenSameBytes": true,
+    "sdkAfterReopenExact": true,
+    "stdioAfterReopenExact": true,
+    "changedPayloadSameKey": "IntentConflict"
+  },
+  "isolation": {
+    "otherCreated": {
+      "outcome": "Created",
+      "reason": "OutsideScope",
+      "tenant": "juniper",
+      "requestId": "RQ-1042",
+      "attemptId": "proof-after-approval",
+      "orderId": "PO-1042",
+      "actor": "juniper.buyer",
+      "onBehalfOf": null,
+      "channel": "sdk",
+      "at": "2026-12-15T12:00:00.000Z",
+      "contract": "0b3bd1991d42e0465a63dc4e455a002e54d80882f5ff5a043571b1002d157143",
+      "basis": {
+        "revision": 1,
+        "policy": "5b0ff71b8c490fad8142aae3658ba96c48920252b011fd029631eb5b8d3815d5",
+        "source": "c1f735b7deff0c3504ed400fe39fc749a598bd0b8ef67511fd9bc6061ec6645a",
+        "line": "f54330add73fe3e76ff3f2d3650e9ef49f4f252867316cf5e5574e63c0f6761c",
+        "evidence": null,
+        "document": null,
+        "review": null,
+        "reviewer": null
+      },
+      "receipt": "4a2599a0a2ad8cd8980bda23bdc726e1621a797995d0bd28ce1168b3b0263078"
+    },
+    "otherRequired": {
+      "outcome": "Blocked",
+      "reason": "MissingEvidence",
+      "tenant": "juniper",
+      "requestId": "RQ-1043",
+      "attemptId": "proof-tenant-required",
+      "orderId": null,
+      "actor": "juniper.buyer",
+      "onBehalfOf": null,
+      "channel": "sdk",
+      "at": "2026-12-15T12:00:00.000Z",
+      "contract": "0b3bd1991d42e0465a63dc4e455a002e54d80882f5ff5a043571b1002d157143",
+      "basis": {
+        "revision": 1,
+        "policy": "5b0ff71b8c490fad8142aae3658ba96c48920252b011fd029631eb5b8d3815d5",
+        "source": "c1f735b7deff0c3504ed400fe39fc749a598bd0b8ef67511fd9bc6061ec6645a",
+        "line": "272836715ba3824ad4719ba4cf24093b4016e7c970dde60df7e243663e7a963b",
+        "evidence": null,
+        "document": null,
+        "review": null,
+        "reviewer": null
+      },
+      "receipt": "b1031281e80e7d97d0a43ce1044808d07fd4409a8cb7bc45749fed8c9b9cfd74"
+    },
+    "crossContract": "StaleContract",
+    "crossStdioGrant": "GrantRequired",
+    "evidenceVisibleAcrossTenants": false
+  }
+}

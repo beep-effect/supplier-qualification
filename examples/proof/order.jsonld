@@ -1,0 +1,163 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "supply": "https://supplier-qualification.example/ontology/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://supplier-qualification.example/tenant/morrow/line/f54330add73fe3e76ff3f2d3650e9ef49f4f252867316cf5e5574e63c0f6761c",
+      "@type": "prov:Entity",
+      "supply:sha256": "f54330add73fe3e76ff3f2d3650e9ef49f4f252867316cf5e5574e63c0f6761c",
+      "rdfs:label": "RQ-1042"
+    },
+    {
+      "@id": "https://supplier-qualification.example/tenant/morrow/actor/morrow.steward",
+      "@type": "prov:Agent"
+    },
+    {
+      "@id": "https://supplier-qualification.example/tenant/morrow/source/d5c294c3185d55839d5202f52c9a249bc0396c7af56ebbb90788d59b72ffeeb2",
+      "@type": "prov:Entity",
+      "supply:sha256": "d5c294c3185d55839d5202f52c9a249bc0396c7af56ebbb90788d59b72ffeeb2",
+      "prov:value": "For new suppliers of nut ingredients, Quality must approve an Allergen Declaration before we create a purchase order.\nRecord reference number (text) and tested on (date).\nLink it to the supplier as issued for."
+    },
+    {
+      "@id": "https://supplier-qualification.example/tenant/morrow/proposal/88bb634d0ad8858925dc0784de701bc3c9a9d8ab98c7bf010ac735124550ebf3",
+      "@type": "prov:Entity",
+      "supply:sha256": "88bb634d0ad8858925dc0784de701bc3c9a9d8ab98c7bf010ac735124550ebf3",
+      "prov:wasDerivedFrom": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/source/d5c294c3185d55839d5202f52c9a249bc0396c7af56ebbb90788d59b72ffeeb2"
+      }
+    },
+    {
+      "@id": "https://supplier-qualification.example/tenant/morrow/install/54b898ead4bb2ad0c17815be8fc120f2cb2420b35c969f5f7ec903a8371e7e47",
+      "@type": "prov:Activity",
+      "prov:used": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/proposal/88bb634d0ad8858925dc0784de701bc3c9a9d8ab98c7bf010ac735124550ebf3"
+      },
+      "prov:wasAssociatedWith": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/actor/morrow.steward"
+      },
+      "prov:endedAtTime": {
+        "@type": "xsd:dateTime",
+        "@value": "2026-12-15T12:00:00.000Z"
+      }
+    },
+    {
+      "@id": "https://supplier-qualification.example/tenant/morrow/policy/54b898ead4bb2ad0c17815be8fc120f2cb2420b35c969f5f7ec903a8371e7e47",
+      "@type": "prov:Entity",
+      "supply:sha256": "54b898ead4bb2ad0c17815be8fc120f2cb2420b35c969f5f7ec903a8371e7e47",
+      "prov:wasGeneratedBy": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/install/54b898ead4bb2ad0c17815be8fc120f2cb2420b35c969f5f7ec903a8371e7e47"
+      },
+      "supply:evidenceClass": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/class/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8"
+      },
+      "supply:definition": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/Policy"
+      },
+      "supply:revision": 1
+    },
+    {
+      "@id": "https://supplier-qualification.example/tenant/morrow/actor/morrow.buyer",
+      "@type": "prov:Agent"
+    },
+    {
+      "@id": "https://supplier-qualification.example/tenant/morrow/document/85cc3b1736966054df298385103fee03e88dcb46f566b8965ef25b918a244385",
+      "@type": "prov:Entity",
+      "supply:sha256": "85cc3b1736966054df298385103fee03e88dcb46f566b8965ef25b918a244385"
+    },
+    {
+      "@id": "https://supplier-qualification.example/tenant/morrow/evidence/96d1d6351ab9002a5d885bc8af9832843b5c518de9e3ebaeaafc669f3487d27a",
+      "@type": "prov:Entity",
+      "supply:sha256": "96d1d6351ab9002a5d885bc8af9832843b5c518de9e3ebaeaafc669f3487d27a",
+      "prov:wasDerivedFrom": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/document/85cc3b1736966054df298385103fee03e88dcb46f566b8965ef25b918a244385"
+      },
+      "prov:wasAttributedTo": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/actor/morrow.buyer"
+      },
+      "supply:policy": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/policy/54b898ead4bb2ad0c17815be8fc120f2cb2420b35c969f5f7ec903a8371e7e47"
+      }
+    },
+    {
+      "@id": "https://supplier-qualification.example/tenant/morrow/actor/morrow.quality",
+      "@type": "prov:Agent"
+    },
+    {
+      "@id": "https://supplier-qualification.example/tenant/morrow/review/fd9846f3e089f918bf3bbe8911519e4322bc5f608db7dfcefc181b6be450c640",
+      "@type": "prov:Activity",
+      "prov:used": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/evidence/96d1d6351ab9002a5d885bc8af9832843b5c518de9e3ebaeaafc669f3487d27a"
+      },
+      "prov:wasAssociatedWith": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/actor/morrow.quality"
+      },
+      "prov:endedAtTime": {
+        "@type": "xsd:dateTime",
+        "@value": "2026-12-15T12:00:00.000Z"
+      }
+    },
+    {
+      "@id": "https://supplier-qualification.example/tenant/morrow/disposition/fd9846f3e089f918bf3bbe8911519e4322bc5f608db7dfcefc181b6be450c640",
+      "@type": "prov:Entity",
+      "supply:sha256": "fd9846f3e089f918bf3bbe8911519e4322bc5f608db7dfcefc181b6be450c640",
+      "prov:wasGeneratedBy": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/review/fd9846f3e089f918bf3bbe8911519e4322bc5f608db7dfcefc181b6be450c640"
+      },
+      "prov:value": "Approve"
+    },
+    {
+      "@id": "https://supplier-qualification.example/tenant/morrow/attempt/0df8a7a81fd060f8bd25e352f5c9e026d23d05a9f145287fed97e292fa37579b",
+      "@type": "prov:Activity",
+      "prov:used": [
+        {
+          "@id": "https://supplier-qualification.example/tenant/morrow/line/f54330add73fe3e76ff3f2d3650e9ef49f4f252867316cf5e5574e63c0f6761c"
+        },
+        {
+          "@id": "https://supplier-qualification.example/tenant/morrow/policy/54b898ead4bb2ad0c17815be8fc120f2cb2420b35c969f5f7ec903a8371e7e47"
+        },
+        {
+          "@id": "https://supplier-qualification.example/tenant/morrow/evidence/96d1d6351ab9002a5d885bc8af9832843b5c518de9e3ebaeaafc669f3487d27a"
+        },
+        {
+          "@id": "https://supplier-qualification.example/tenant/morrow/disposition/fd9846f3e089f918bf3bbe8911519e4322bc5f608db7dfcefc181b6be450c640"
+        }
+      ],
+      "prov:wasAssociatedWith": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/actor/morrow.buyer"
+      },
+      "prov:endedAtTime": {
+        "@type": "xsd:dateTime",
+        "@value": "2026-12-15T12:00:00.000Z"
+      },
+      "supply:operation": "create_purchase_order",
+      "supply:contractDigest": "0fdfb3a631cc3492b8f86540c2e640e3cab07e1b243a1b734ad28eaf1cc4dc91"
+    },
+    {
+      "@id": "https://supplier-qualification.example/tenant/morrow/receipt/0df8a7a81fd060f8bd25e352f5c9e026d23d05a9f145287fed97e292fa37579b",
+      "@type": "prov:Entity",
+      "supply:sha256": "0df8a7a81fd060f8bd25e352f5c9e026d23d05a9f145287fed97e292fa37579b",
+      "prov:wasGeneratedBy": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/attempt/0df8a7a81fd060f8bd25e352f5c9e026d23d05a9f145287fed97e292fa37579b"
+      },
+      "supply:outcome": "Created",
+      "supply:reason": "Qualified"
+    },
+    {
+      "@id": "https://supplier-qualification.example/tenant/morrow/order/PO-1042",
+      "@type": [
+        "prov:Entity",
+        "supply:PurchaseOrder"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/attempt/0df8a7a81fd060f8bd25e352f5c9e026d23d05a9f145287fed97e292fa37579b"
+      },
+      "supply:fulfills": {
+        "@id": "https://supplier-qualification.example/tenant/morrow/line/f54330add73fe3e76ff3f2d3650e9ef49f4f252867316cf5e5574e63c0f6761c"
+      }
+    }
+  ]
+}

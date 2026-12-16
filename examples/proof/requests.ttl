@@ -1,0 +1,66 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix supply: <https://supplier-qualification.example/ontology/> .
+@prefix def: <https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/> .
+@prefix type: <https://supplier-qualification.example/tenant/morrow/class/> .
+@prefix field: <https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/field/> .
+@prefix relation: <https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/relation/> .
+@prefix record: <https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/> .
+@prefix supplier: <https://supplier-qualification.example/tenant/morrow/supplier/> .
+@prefix material: <https://supplier-qualification.example/tenant/morrow/material/> .
+
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1042> rdf:type supply:PurchaseRequestLine .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1042> supply:underDefinition def:Policy .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1042> supply:lineId "RQ-1042" .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1042> supply:supplier supplier:SUP-21 .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1042> supply:material material:MAT-114 .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1042> supply:site "West plant" .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1042> supply:quantityKg 1200 .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1042> supply:centsPerKg 420 .
+supplier:SUP-21 rdf:type supply:Supplier .
+supplier:SUP-21 rdfs:label "Flint Ridge Mills" .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1042> supply:isNewSupplier true .
+material:MAT-114 rdf:type supply:BlanchedAlmondFlour .
+material:MAT-114 rdfs:label "Blanched almond flour" .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1043> rdf:type supply:PurchaseRequestLine .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1043> supply:underDefinition def:Policy .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1043> supply:lineId "RQ-1043" .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1043> supply:supplier supplier:SUP-21 .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1043> supply:material material:MAT-223 .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1043> supply:site "West plant" .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1043> supply:quantityKg 800 .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1043> supply:centsPerKg 104 .
+supplier:SUP-21 rdf:type supply:Supplier .
+supplier:SUP-21 rdfs:label "Flint Ridge Mills" .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1043> supply:isNewSupplier true .
+material:MAT-223 rdf:type supply:CaneSugar .
+material:MAT-223 rdfs:label "Cane sugar" .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1044> rdf:type supply:PurchaseRequestLine .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1044> supply:underDefinition def:Policy .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1044> supply:lineId "RQ-1044" .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1044> supply:supplier supplier:SUP-08 .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1044> supply:material material:MAT-114 .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1044> supply:site "West plant" .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1044> supply:quantityKg 460 .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1044> supply:centsPerKg 420 .
+supplier:SUP-08 rdf:type supply:Supplier .
+supplier:SUP-08 rdfs:label "Prairie Mill Co." .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1044> supply:isNewSupplier false .
+material:MAT-114 rdf:type supply:BlanchedAlmondFlour .
+material:MAT-114 rdfs:label "Blanched almond flour" .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1045> rdf:type supply:PurchaseRequestLine .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1045> supply:underDefinition def:Policy .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1045> supply:lineId "RQ-1045" .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1045> supply:supplier supplier:SUP-37 .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1045> supply:material material:MAT-116 .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1045> supply:site "East plant" .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1045> supply:quantityKg 320 .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1045> supply:centsPerKg 680 .
+supplier:SUP-37 rdf:type supply:Supplier .
+supplier:SUP-37 rdfs:label "Aspen Valley Foods" .
+<https://supplier-qualification.example/tenant/morrow/definition/Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8/1/record/line/RQ-1045> supply:isNewSupplier true .
+material:MAT-116 rdf:type supply:HazelnutMeal .
+material:MAT-116 rdfs:label "Hazelnut meal" .

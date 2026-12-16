@@ -1,0 +1,1290 @@
+{
+  "buyer": {
+    "operation": {
+      "name": "create_purchase_order",
+      "version": 1,
+      "description": "Create one purchase order for an open request. Purchasing checks the current supplier requirement and reviewed evidence again at commit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "pattern": "^RQ-[0-9]{4}$"
+          },
+          "attemptId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{7,95}$"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "contract": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "requestId",
+          "attemptId",
+          "expectedRevision",
+          "contract"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "Blocked",
+              "Created",
+              "Existing"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "NoRequirement",
+              "OutsideScope",
+              "MissingEvidence",
+              "RuleReplaced",
+              "ScopeMismatch",
+              "Expired",
+              "PendingReview",
+              "Rejected",
+              "Revoked",
+              "Qualified",
+              "AlreadyCreated"
+            ]
+          },
+          "tenant": {
+            "type": "string",
+            "enum": [
+              "morrow"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^RQ-[0-9]{4}$"
+          },
+          "attemptId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{7,95}$"
+          },
+          "orderId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actor": {
+            "type": "string"
+          },
+          "onBehalfOf": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "buyer",
+              "sdk",
+              "agent"
+            ]
+          },
+          "at": {
+            "type": "string"
+          },
+          "contract": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "basis": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "policy": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "line": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "evidence": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "document": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "review": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reviewer": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "revision",
+              "policy",
+              "source",
+              "line",
+              "evidence",
+              "document",
+              "review",
+              "reviewer"
+            ],
+            "additionalProperties": false
+          },
+          "receipt": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "outcome",
+          "reason",
+          "tenant",
+          "requestId",
+          "attemptId",
+          "orderId",
+          "actor",
+          "onBehalfOf",
+          "channel",
+          "at",
+          "contract",
+          "basis",
+          "receipt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tenant": "morrow",
+    "revision": 1,
+    "requirement": {
+      "classId": "Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8",
+      "label": "Allergen Declaration",
+      "category": "NutIngredient",
+      "relation": "issuedFor",
+      "digest": "a36e47aa16c82fe68101c8bc037712ac75d69ccca18eaaf623ee18ed0edbe398",
+      "fieldSchema": {
+        "type": "object",
+        "properties": {
+          "referenceNumber": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^(?=[^\\p{Cc}]*[^\\s\\p{Cc}])[^\\p{Cc}]*(?![\\s\\S])",
+            "allOf": [
+              {
+                "title": "reference number"
+              }
+            ]
+          },
+          "testedOn": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "format": "date",
+            "allOf": [
+              {
+                "title": "tested on"
+              }
+            ]
+          }
+        },
+        "required": [
+          "referenceNumber",
+          "testedOn"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "digest": "0fdfb3a631cc3492b8f86540c2e640e3cab07e1b243a1b734ad28eaf1cc4dc91"
+  },
+  "sdk": {
+    "operation": {
+      "name": "create_purchase_order",
+      "version": 1,
+      "description": "Create one purchase order for an open request. Purchasing checks the current supplier requirement and reviewed evidence again at commit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "pattern": "^RQ-[0-9]{4}$"
+          },
+          "attemptId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{7,95}$"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "contract": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "requestId",
+          "attemptId",
+          "expectedRevision",
+          "contract"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "Blocked",
+              "Created",
+              "Existing"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "NoRequirement",
+              "OutsideScope",
+              "MissingEvidence",
+              "RuleReplaced",
+              "ScopeMismatch",
+              "Expired",
+              "PendingReview",
+              "Rejected",
+              "Revoked",
+              "Qualified",
+              "AlreadyCreated"
+            ]
+          },
+          "tenant": {
+            "type": "string",
+            "enum": [
+              "morrow"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^RQ-[0-9]{4}$"
+          },
+          "attemptId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{7,95}$"
+          },
+          "orderId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actor": {
+            "type": "string"
+          },
+          "onBehalfOf": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "buyer",
+              "sdk",
+              "agent"
+            ]
+          },
+          "at": {
+            "type": "string"
+          },
+          "contract": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "basis": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "policy": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "line": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "evidence": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "document": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "review": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reviewer": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "revision",
+              "policy",
+              "source",
+              "line",
+              "evidence",
+              "document",
+              "review",
+              "reviewer"
+            ],
+            "additionalProperties": false
+          },
+          "receipt": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "outcome",
+          "reason",
+          "tenant",
+          "requestId",
+          "attemptId",
+          "orderId",
+          "actor",
+          "onBehalfOf",
+          "channel",
+          "at",
+          "contract",
+          "basis",
+          "receipt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tenant": "morrow",
+    "revision": 1,
+    "requirement": {
+      "classId": "Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8",
+      "label": "Allergen Declaration",
+      "category": "NutIngredient",
+      "relation": "issuedFor",
+      "digest": "a36e47aa16c82fe68101c8bc037712ac75d69ccca18eaaf623ee18ed0edbe398",
+      "fieldSchema": {
+        "type": "object",
+        "properties": {
+          "referenceNumber": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^(?=[^\\p{Cc}]*[^\\s\\p{Cc}])[^\\p{Cc}]*(?![\\s\\S])",
+            "allOf": [
+              {
+                "title": "reference number"
+              }
+            ]
+          },
+          "testedOn": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "format": "date",
+            "allOf": [
+              {
+                "title": "tested on"
+              }
+            ]
+          }
+        },
+        "required": [
+          "referenceNumber",
+          "testedOn"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "digest": "0fdfb3a631cc3492b8f86540c2e640e3cab07e1b243a1b734ad28eaf1cc4dc91"
+  },
+  "tool": {
+    "name": "create_purchase_order",
+    "description": "Create one purchase order for an open request. Purchasing checks the current supplier requirement and reviewed evidence again at commit. Delegated request RQ-1042.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "pattern": "^RQ-[0-9]{4}$"
+        },
+        "attemptId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{7,95}$"
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "contract": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "requestId",
+        "attemptId",
+        "expectedRevision",
+        "contract"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "Blocked",
+            "Created",
+            "Existing"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "NoRequirement",
+            "OutsideScope",
+            "MissingEvidence",
+            "RuleReplaced",
+            "ScopeMismatch",
+            "Expired",
+            "PendingReview",
+            "Rejected",
+            "Revoked",
+            "Qualified",
+            "AlreadyCreated"
+          ]
+        },
+        "tenant": {
+          "type": "string",
+          "enum": [
+            "morrow"
+          ]
+        },
+        "requestId": {
+          "type": "string",
+          "pattern": "^RQ-[0-9]{4}$"
+        },
+        "attemptId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{7,95}$"
+        },
+        "orderId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actor": {
+          "type": "string"
+        },
+        "onBehalfOf": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "buyer",
+            "sdk",
+            "agent"
+          ]
+        },
+        "at": {
+          "type": "string"
+        },
+        "contract": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "basis": {
+          "type": "object",
+          "properties": {
+            "revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "policy": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "line": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "evidence": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "document": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "review": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviewer": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "revision",
+            "policy",
+            "source",
+            "line",
+            "evidence",
+            "document",
+            "review",
+            "reviewer"
+          ],
+          "additionalProperties": false
+        },
+        "receipt": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "outcome",
+        "reason",
+        "tenant",
+        "requestId",
+        "attemptId",
+        "orderId",
+        "actor",
+        "onBehalfOf",
+        "channel",
+        "at",
+        "contract",
+        "basis",
+        "receipt"
+      ],
+      "additionalProperties": false
+    },
+    "_meta": {
+      "local.purchase/contract": {
+        "operation": {
+          "name": "create_purchase_order",
+          "version": 1,
+          "description": "Create one purchase order for an open request. Purchasing checks the current supplier requirement and reviewed evidence again at commit.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "requestId": {
+                "type": "string",
+                "pattern": "^RQ-[0-9]{4}$"
+              },
+              "attemptId": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{7,95}$"
+              },
+              "expectedRevision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "contract": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "requestId",
+              "attemptId",
+              "expectedRevision",
+              "contract"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "Blocked",
+                  "Created",
+                  "Existing"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "NoRequirement",
+                  "OutsideScope",
+                  "MissingEvidence",
+                  "RuleReplaced",
+                  "ScopeMismatch",
+                  "Expired",
+                  "PendingReview",
+                  "Rejected",
+                  "Revoked",
+                  "Qualified",
+                  "AlreadyCreated"
+                ]
+              },
+              "tenant": {
+                "type": "string",
+                "enum": [
+                  "morrow"
+                ]
+              },
+              "requestId": {
+                "type": "string",
+                "pattern": "^RQ-[0-9]{4}$"
+              },
+              "attemptId": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{7,95}$"
+              },
+              "orderId": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "actor": {
+                "type": "string"
+              },
+              "onBehalfOf": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "channel": {
+                "type": "string",
+                "enum": [
+                  "buyer",
+                  "sdk",
+                  "agent"
+                ]
+              },
+              "at": {
+                "type": "string"
+              },
+              "contract": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "basis": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "policy": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "line": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "evidence": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "document": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "review": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "reviewer": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "revision",
+                  "policy",
+                  "source",
+                  "line",
+                  "evidence",
+                  "document",
+                  "review",
+                  "reviewer"
+                ],
+                "additionalProperties": false
+              },
+              "receipt": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "outcome",
+              "reason",
+              "tenant",
+              "requestId",
+              "attemptId",
+              "orderId",
+              "actor",
+              "onBehalfOf",
+              "channel",
+              "at",
+              "contract",
+              "basis",
+              "receipt"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "tenant": "morrow",
+        "revision": 1,
+        "requirement": {
+          "classId": "Requiremente8d1b1158bb6cfa262b43b34b77018389b8e3f4ecafc7082f4328a1e1a53e4b8",
+          "label": "Allergen Declaration",
+          "category": "NutIngredient",
+          "relation": "issuedFor",
+          "digest": "a36e47aa16c82fe68101c8bc037712ac75d69ccca18eaaf623ee18ed0edbe398",
+          "fieldSchema": {
+            "type": "object",
+            "properties": {
+              "referenceNumber": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^(?=[^\\p{Cc}]*[^\\s\\p{Cc}])[^\\p{Cc}]*(?![\\s\\S])",
+                "allOf": [
+                  {
+                    "title": "reference number"
+                  }
+                ]
+              },
+              "testedOn": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "format": "date",
+                "allOf": [
+                  {
+                    "title": "tested on"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "referenceNumber",
+              "testedOn"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "digest": "0fdfb3a631cc3492b8f86540c2e640e3cab07e1b243a1b734ad28eaf1cc4dc91"
+      }
+    }
+  },
+  "juniper": {
+    "operation": {
+      "name": "create_purchase_order",
+      "version": 1,
+      "description": "Create one purchase order for an open request. Purchasing checks the current supplier requirement and reviewed evidence again at commit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "pattern": "^RQ-[0-9]{4}$"
+          },
+          "attemptId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{7,95}$"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "contract": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "requestId",
+          "attemptId",
+          "expectedRevision",
+          "contract"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "Blocked",
+              "Created",
+              "Existing"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "NoRequirement",
+              "OutsideScope",
+              "MissingEvidence",
+              "RuleReplaced",
+              "ScopeMismatch",
+              "Expired",
+              "PendingReview",
+              "Rejected",
+              "Revoked",
+              "Qualified",
+              "AlreadyCreated"
+            ]
+          },
+          "tenant": {
+            "type": "string",
+            "enum": [
+              "juniper"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^RQ-[0-9]{4}$"
+          },
+          "attemptId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{7,95}$"
+          },
+          "orderId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actor": {
+            "type": "string"
+          },
+          "onBehalfOf": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "buyer",
+              "sdk",
+              "agent"
+            ]
+          },
+          "at": {
+            "type": "string"
+          },
+          "contract": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "basis": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "policy": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "line": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "evidence": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "document": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "review": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reviewer": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "revision",
+              "policy",
+              "source",
+              "line",
+              "evidence",
+              "document",
+              "review",
+              "reviewer"
+            ],
+            "additionalProperties": false
+          },
+          "receipt": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "outcome",
+          "reason",
+          "tenant",
+          "requestId",
+          "attemptId",
+          "orderId",
+          "actor",
+          "onBehalfOf",
+          "channel",
+          "at",
+          "contract",
+          "basis",
+          "receipt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tenant": "juniper",
+    "revision": 1,
+    "requirement": {
+      "classId": "Requirementf2f7a4bb327ab856a2eeb43202970c53e03a534426db292ccdfeb650f2ed7d5e",
+      "label": "Allergen Declaration",
+      "category": "Sweetener",
+      "relation": "verifiedFor",
+      "digest": "810f0f061d51baad36b22cad44fb54181c35a10c2ffbba8cc807895b9d3fa112",
+      "fieldSchema": {
+        "type": "object",
+        "properties": {
+          "facilityCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^(?=[^\\p{Cc}]*[^\\s\\p{Cc}])[^\\p{Cc}]*(?![\\s\\S])",
+            "allOf": [
+              {
+                "title": "facility code"
+              }
+            ]
+          }
+        },
+        "required": [
+          "facilityCode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "digest": "0b3bd1991d42e0465a63dc4e455a002e54d80882f5ff5a043571b1002d157143"
+  },
+  "agentProtocol": "2025-06-18"
+}
