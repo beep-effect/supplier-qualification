@@ -24,6 +24,7 @@ import { Model } from "./model.tsx";
 import { Purchasing } from "./purchasing.tsx";
 import { Log } from "./log.tsx";
 import { Knowledge } from "./knowledge/workspace.tsx";
+import { CursorBoundary } from "./knowledge/live.ts";
 import { Lineage } from "./lineage/workspace.tsx";
 import type { Page, Surface } from "./surface.ts";
 import { Dropdown, Guidance, Modal } from "./ui.tsx";
@@ -38,7 +39,8 @@ const tabs = [
 ] as const;
 type Sandbox = {expiresAt: number; prepared: boolean; source:"example"|"confirmed"};
 type SessionDesk = Desk & { sandbox?: Sandbox };
-function App() {
+function App({ host }: { host?: HTMLElement }) {
+  const Workspace = host ? "section" : "main";
   const [desk, setDesk] = useState<Desk>();
   const [sandbox,setSandbox] = useState<Sandbox>();
   const [expired,setExpired] = useState(false);
@@ -125,15 +127,21 @@ function App() {
   useEffect(() => {
     void run(reload);
     const followHash = () => {
+      if (host && !host.isConnected) return;
       if (location.hash === "#workspace") return;
       const next = destination(location.hash);
       setDialog(undefined);
       go(next.page, next.id, next.choice, true);
     };
     window.addEventListener("hashchange", followHash);
-    return () => window.removeEventListener("hashchange", followHash);
+    host?.addEventListener("qualification:open", followHash);
+    return () => {
+      window.removeEventListener("hashchange", followHash);
+      host?.removeEventListener("qualification:open", followHash);
+    };
   }, []);
   function go(next: Page, id = selected, choice?: string, replace = false) {
+    if (host && !host.isConnected) return;
     const hash = fragment(next, id, choice);
     if (location.hash !== hash) {
       if (replace) window.history.replaceState(null, "", hash);
@@ -143,7 +151,10 @@ function App() {
     setSelected(id);
     setRef(choice);
     setProblem(undefined);
-    window.scrollTo({ top: 0 });
+    if (host) {
+      host.scrollTo({ top: 0 });
+      host.dispatchEvent(new Event("qualification:navigate", { bubbles: true }));
+    } else window.scrollTo({ top: 0 });
   }
   function switchTo(tenant: Tenant, role: Role, next: Page, id = selected) {
     void run(async () => {
@@ -251,20 +262,20 @@ function App() {
   ].join("-");
   return (
     <>
-      <a className="skip" href="#workspace" onClick={(event) => {
+      {!host && <a className="skip" href="#workspace" onClick={(event) => {
         event.preventDefault();
         document.getElementById("workspace")?.focus();
       }}>
         Skip to workspace
-      </a>
+      </a>}
       <header className="app-bar">
         <div className="bar-width">
           <div className="brand-group">
-            <div className="brand">
+            {!host && <div className="brand">
               <img src="./mark.svg" alt="" width="32" height="32" />
               Purchasing desk
-            </div>
-            <span className="separator" />
+            </div>}
+            {host ? <span className="exercise-label">{sandbox?.source === "confirmed" ? "Confirmed import" : "Fictional example"}</span> : <span className="separator" />}
             <Dropdown
               label="Company"
               disabled={busy}
@@ -276,7 +287,7 @@ function App() {
               {companies[tenant]}
             </Dropdown>
           </div>
-          <nav aria-label="Workspace">
+          {!host && <nav aria-label="Workspace">
             {tabs.map(([key, label, Icon]) => (
               <button
                 key={key}
@@ -287,7 +298,7 @@ function App() {
                 {label}
               </button>
             ))}
-          </nav>
+          </nav>}
           <div className="profile">
             <button
               aria-label="How to run the demo"
@@ -318,7 +329,8 @@ function App() {
         </div>
       </header>
       <AgentBoundary key={[runId,tenant,role].join("-")} status={desk.agent}>
-      <main id="workspace" className="page-width" tabIndex={-1} aria-busy={busy}>
+      <CursorBoundary>
+      <Workspace id="workspace" className="page-width" tabIndex={-1} aria-busy={busy}>
         {problem ? (
           <div role="alert" className="alert">
             <CircleAlert />
@@ -349,7 +361,8 @@ function App() {
             <Log s={s} selectedRef={ref} />
           )}
         </div>
-      </main>
+      </Workspace>
+      </CursorBoundary>
       <footer className="page-width">
         {desk.agent?<AgentSettings status={desk.agent}/>:null}
         <div className="caption">
@@ -414,8 +427,8 @@ function ExerciseChoice({busy, problem, resume, guest, existingGuest}: {
   useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
   const returning = () => setSigningIn(true);
   return (
-    <main className="exercise-choice" aria-busy={busy} aria-labelledby="choice-title">
-      <div className="brand"><img src="./mark.svg" alt="" width="32" height="32" /> Purchasing desk</div>
+    <section className="exercise-choice" aria-busy={busy} aria-labelledby="choice-title">
+      <div className="brand"><img src={new URL("./mark.svg", import.meta.url).href} alt="" width="32" height="32" /> Purchasing desk</div>
       <h1 id="choice-title" ref={heading} tabIndex={-1}>Choose an exercise</h1>
       {!existingGuest ? <>
       <p>To continue with your saved import, sign in with the account that opened it. Then return to this tab.</p>
@@ -435,7 +448,30 @@ function ExerciseChoice({busy, problem, resume, guest, existingGuest}: {
       </button>
       {busy ? <p role="status">Opening Purchasing…</p> : null}
       {problem ? <p role="alert">{problem}</p> : null}
-    </main>
+    </section>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+// Loading this module inside Inventory must never mount into Inventory's own root.
+const standalone = document.querySelector<HTMLElement>("[data-purchasing-desk]");
+if (standalone) createRoot(standalone).render(<App />);
+
+/** Inventory owns the outer page, navigation, account menu and theme. */
+export function registerWorkspace() {
+  if (customElements.get("supplier-qualification")) return;
+  customElements.define("supplier-qualification", class extends HTMLElement {
+    #root?: ReturnType<typeof createRoot>;
+    connectedCallback() {
+      if (this.#root) return;
+      this.#root = createRoot(this);
+      this.#root.render(<App host={this} />);
+    }
+    disconnectedCallback() {
+      // A move within the same render pass leaves the active exercise intact.
+      queueMicrotask(() => {
+        if (this.isConnected) return;
+        this.#root?.unmount();
+        this.#root = undefined;
+      });
+    }
+  });
+}

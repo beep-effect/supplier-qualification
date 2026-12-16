@@ -4,6 +4,11 @@ import { action, read } from "../contract/operation.ts";
 import { attempt, PurchasingClient } from "../contract/sdk.ts";
 import { callTool, listTools, toolMetadata, type ToolDescription } from "../contract/tool.ts";
 
+// Both the stand-alone desk and the signed-in workspace use the API beside this module.
+// In the latter case the page belongs to Inventory, at a different path.
+const endpoint = new URL("./api/", import.meta.url);
+export const deskEndpoint = (route: string) => new URL(route, endpoint);
+
 export class RequestError extends Error {
   constructor(
     message: string,
@@ -19,13 +24,25 @@ export async function api<T>(route: string, value?: unknown, grant?: string,live
   // also rotates one. Serialize every writer with confirmed launches in other tabs.
   if ((route === "guest" || route === "desk" || route === "demo/session" ||
       route === "demo/new" || route === "demo/example") &&
-      typeof window !== "undefined" && window.location.pathname.startsWith("/purchasing/")) {
+      typeof window !== "undefined" && endpoint.pathname.startsWith("/purchasing/")) {
     return withSelection(route, () => send<T>(route, value, grant, live));
   }
   return send<T>(route, value, grant, live);
 }
 
 export const selectionLock = "inventory:purchasing:selection";
+
+// A reset can reach the old stream before the website finishes returning the
+// replacement exercise. Wait for that write, including one made in another tab.
+// Ordinary reads never take the lock or keep a visitor from changing roles.
+export async function afterSelection<T>(readCurrent: () => Promise<T>) {
+  if (!endpoint.pathname.startsWith("/purchasing/") || !navigator.locks) return readCurrent();
+  return navigator.locks.request(
+    selectionLock,
+    { mode: "shared", signal: AbortSignal.timeout(30_000) },
+    readCurrent,
+  );
+}
 type SelectionRoute = "guest" | "desk" | "demo/session" | "demo/new" | "demo/example";
 export async function withSelection<T>(route: SelectionRoute, work: () => Promise<T>): Promise<T> {
   if (!navigator.locks) {
@@ -43,7 +60,7 @@ export async function withSelection<T>(route: SelectionRoute, work: () => Promis
 }
 
 async function send<T>(route: string, value?: unknown, grant?: string, live=false): Promise<T> {
-  const response = await fetch("./api/" + route, {
+  const response = await fetch(deskEndpoint(route), {
     method: value === undefined ? "GET" : "POST",
     headers: { "Content-Type": "application/json","X-Purchasing-Client":"desk",...(live?{"X-Purchasing-Mode":"live"}:{}), ...(grant ? { "X-Order-Grant": grant } : {}) },
     body: value === undefined ? undefined : JSON.stringify(value),

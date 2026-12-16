@@ -2,7 +2,9 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 // Keep the touch keyboard closed until the visitor chooses to type.
 export const touchAssistant = () =>
-  window.matchMedia("(max-width: 919px) and (pointer: coarse)").matches;
+  deskWidth() < 920 && window.matchMedia("(pointer: coarse)").matches;
+
+const deskWidth = () => document.querySelector("supplier-qualification")?.clientWidth ?? window.innerWidth;
 
 /** The assistant is a side panel on desktop and covers the workspace below 920px. */
 export function useLineageFocus(wide: boolean, chat: boolean) {
@@ -10,14 +12,16 @@ export function useLineageFocus(wide: boolean, chat: boolean) {
   const dock = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
-  const [viewport] = useState(() => window.matchMedia("(max-width: 919px)"));
-  const [compact, setCompact] = useState(viewport.matches);
+  const [compact, setCompact] = useState(() => deskWidth() < 920);
   const overlay = compact && chat;
   useLayoutEffect(() => {
-    const sync = () => setCompact(viewport.matches);
-    viewport.addEventListener("change", sync);
-    return () => viewport.removeEventListener("change", sync);
-  }, [viewport]);
+    const sync = () => setCompact(deskWidth() < 920);
+    const box = section.current?.closest("supplier-qualification") ?? document.documentElement;
+    const observer = new ResizeObserver(sync);
+    observer.observe(box);
+    sync();
+    return () => observer.disconnect();
+  }, []);
 
   useLayoutEffect(() => {
     // Include the app bar and footer as well as siblings within the workspace.

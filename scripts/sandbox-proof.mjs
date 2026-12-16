@@ -16,7 +16,7 @@ async function http(path,cookie="",input=undefined,extra={},want=200){
   if(r.status!==want)throw new Error(address+" "+r.status+" (expected "+want+") "+text.slice(0,380));
   count++;
   const raw=r.headers.get("set-cookie");
-  return {cookie:raw?.split(";")[0],raw,text,body:r.headers.get("content-type")?.includes("json")?JSON.parse(text):null};
+  return {cookie:raw?.split(";")[0],raw,text,type:r.headers.get("content-type"),body:r.headers.get("content-type")?.includes("json")?JSON.parse(text):null};
 }
 try{
   const initial=await http("desk");
@@ -43,6 +43,15 @@ try{
     assert.ok(duration>3590000&&duration<=3600000);
     const html=await http("/purchasing/");
     assert.match(html.text,/\.\/main.js/);
+    assert.match(html.text,/data-purchasing-desk/);
+    const module=await http("/purchasing/workspace.js");
+    const styles=await http("/purchasing/workspace.css");
+    assert.match(module.type,/javascript/);
+    assert.match(module.text,/supplier-qualification/);
+    assert.match(styles.type,/text\/css/);
+    assert.match(styles.text,/^@scope \(supplier-qualification\)/);
+    assert.equal(module.raw,null);
+    assert.equal(styles.raw,null);
     const second=await http("desk");
     assert.notEqual(second.cookie,original);
     // Count every occurrence, even an empty or malformed value beside a valid session.

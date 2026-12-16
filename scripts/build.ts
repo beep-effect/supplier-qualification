@@ -1,9 +1,10 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { workspaceStyles } from "./workspace-styles.ts";
 
 const dir=process.env.DESK_ASSETS??"dist";
 mkdirSync(dir, { recursive: true });
 const result = await Bun.build({
-  entrypoints: ["src/web/main.tsx"],
+  entrypoints: ["src/web/main.tsx", "src/web/workspace.ts"],
   outdir: dir,
   target: "browser",
   format: "esm",
@@ -23,6 +24,8 @@ for (const name of ["ibm-plex-sans", "jetbrains-mono"]) {
 }
 for (const file of ["index.html", "mark.svg", "style.css", "knowledge.css", "lineage.css"])
   copyFileSync("src/web/" + file, dir+"/" + file);
+// A host loads only one of the two entries, both compiled from the same React source.
+writeFileSync(dir+"/workspace.css", workspaceStyles());
 const html = readFileSync(dir+"/index.html", "utf8");
 if (!html.includes('id="root"') || !html.includes('src="./main.js"')) throw new Error("Missing desk entry point");
 const summary = result.outputs.map((o) => ({ file: o.path.split("/").pop(), bytes: o.size }));
