@@ -28,4 +28,4 @@ export const actions=new Set([
   "/api/knowledge/mark","/api/knowledge/review","/api/knowledge/install","/api/preview","/api/install","/api/documents",
   "/api/reviews","/api/buyer","/api/create","/api/grant","/api/revoke","/api/live/purchase",
 ]);
-export const assets=new Set(["/","/mark.svg","/main.js","/ibm-plex-sans.woff2","/jetbrains-mono.woff2","/style.css","/knowledge.css","/lineage.css"]);
+export const assets=new Set(["/","/mark.svg","/main.js","/workspace.js","/workspace.css","/ibm-plex-sans.woff2","/jetbrains-mono.woff2","/style.css","/knowledge.css","/lineage.css"]);
